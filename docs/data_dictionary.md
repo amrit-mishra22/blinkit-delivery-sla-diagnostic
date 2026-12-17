@@ -21,10 +21,10 @@ subject to the removal of exact duplicate records.
 | orders_raw.csv | city | City in which the order is served | Mumbai, Bengaluru | City Operations | City-level aggregation may conceal underperforming cluster and time-band combinations, limiting the identification of localised operational bottlenecks. |
 | orders_raw.csv | category | Product category associated with the order | Standardised values: Dairy & Bread, Fruits & Vegetables, Snacks & Beverages, Personal Care, Household | Category Management | Inconsistent spelling and formatting produced 10 distinct raw labels representing five standardised categories. Uncorrected labels would distort category-level performance comparisons. |
 | orders_raw.csv | order_ts | Timestamp at which the order was placed | Text; YYYY-MM-DD HH:MM:SS; 5 October to 1 November 2026; order hours 06–22 | Order Platform Engineering | Incorrect timestamp parsing or hour extraction may assign orders to incorrect operational time bands and distort peak-hour performance analysis. |
-| orders_raw.csv | items | Number of items included in the order | Positive integer; observed range 1–12 items | Store Fulfilment | Item count alone does not capture differences in product-specific picking and packing complexity, potentially limiting its explanatory power in delivery-time analysis. |
-| orders_raw.csv | distance_km | Distance from the serving dark store to the customer | Kilometres; observed raw range 0.3–33.0; values above 10 classified as impossible | Last-Mile Logistics | 42 impossible distance values exceeding 10 km were identified after duplicate removal due to incorrect unit entry. These values may distort distance averages and regression coefficients. |
-| orders_raw.csv | riders_per_open_order | Number of riders online per open order at the time of order placement | Ratio; riders per open order; observed range 0.2–1.8 | Rider Workforce Planning | Rider availability may be strongly associated with evening peak hours, creating multicollinearity and limiting the ability to isolate individual regression effects. |
-| orders_raw.csv | delivery_min | Elapsed time from order placement to delivery | Minutes; observed non-blank raw range 3–190; values above 90 classified as impossible | Delivery Operations | After duplicate removal, 266 missing delivery times and 23 impossible values exceeding 90 minutes were identified. Missing observations may introduce selection bias, while impossible values may distort SLA rates, delivery-time averages and regression estimates. |
+| orders_raw.csv | items | Number of items included in the order | Positive integer; number of items | Store Fulfilment | Item count alone does not capture differences in product-specific picking and packing complexity, potentially limiting its explanatory power in delivery-time analysis. |
+| orders_raw.csv | distance_km | Distance from the serving dark store to the customer | Kilometres; values above 10 classified as impossible | Last-Mile Logistics | 42 impossible distance values exceeding 10 km were identified after duplicate removal due to incorrect unit entry. These values may distort distance averages and regression coefficients. |
+| orders_raw.csv | riders_per_open_order | Number of riders online per open order at the time of order placement | Ratio; riders per open order | Rider Workforce Planning | Rider availability may be strongly associated with evening peak hours, creating multicollinearity and limiting the ability to isolate individual regression effects. |
+| orders_raw.csv | delivery_min | Elapsed time from order placement to delivery | Minutes; may contain blank values; values above 90 classified as impossible | Delivery Operations | After duplicate removal, 266 missing delivery times and 23 impossible values exceeding 90 minutes were identified. Missing observations may introduce selection bias, while impossible values may distort SLA rates, delivery-time averages and regression estimates. |
 
 ## Data-Quality Assessment Basis
 
@@ -35,10 +35,8 @@ The original dataset contains 9,060 records, including
 60 exact duplicate records. Duplicate removal produces
 9,000 observations.
 
-The original raw dataset contains 267 missing delivery
-times, of which one belongs to a duplicate record.
-Consequently, the prescribed post-deduplication defect
-count is 266.
+After duplicate removal, 266 observations have missing
+delivery times, as recorded in `outputs/part_a_results.txt`.
 
 Distinct cluster and category counts represent unique
 raw spellings rather than the number of affected rows.
