@@ -1,4 +1,4 @@
-# Delivery SLA Diagnostic — Part B Findings
+# Delivery SLA Diagnostic - Part B Findings
 
 ## Bottleneck Patterns
 
