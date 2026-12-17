@@ -1,4 +1,4 @@
-# Part C — Delivery Drivers and Operational Recommendations
+# Part C - Delivery Drivers and Operational Recommendations
 
 **Prepared for:** Regional Operations Director
 
