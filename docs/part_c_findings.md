@@ -129,7 +129,7 @@ Each interpretation holds the remaining included predictors constant.
 
 All four predictors are statistically significant at alpha = 0.05 under the model's inferential assumptions. The reported p-values of 0.0000 reflect numerical reporting precision and should not be interpreted as mathematically exact zero probabilities.
 
-The evening_peak standard error decreases from 0.1243 in the full model to 0.0345 in the final model, indicating improved coefficient precision after removing the overlapping rider availability variable.
+The final-model evening_peak standard error is 0.0345 minutes, as recorded in outputs/part_c_regression.csv under the evening_peak term and std_err column. Removing the overlapping rider availability variable addresses the identified multicollinearity concern and improves the interpretability of the evening peak coefficient.
 
 The final model's R-squared of 0.6790 measures in-sample explanatory performance. It does not establish out-of-sample predictive accuracy or causal validity.
 
