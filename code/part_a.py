@@ -200,6 +200,28 @@ def clean_data():
 
 if __name__ == "__main__":
 
+    # Generate the raw dataset fingerprint
+    from pathlib import Path
+    import pandas as pd
+
+    fingerprint_raw = pd.read_csv("data/orders_raw.csv")
+
+    fingerprint_lines = [
+        f"orders_raw.csv rows = {len(fingerprint_raw)}",
+        f"sum of items = {int(fingerprint_raw['items'].sum())}",
+        f"sum of store_id = {int(fingerprint_raw['store_id'].sum())}"
+    ]
+
+    fingerprint_content = "\n".join(fingerprint_lines)
+    fingerprint_content += '\n'
+
+    Path("outputs").mkdir(parents=True, exist_ok=True)
+
+    Path("outputs/fingerprint.txt").write_text(
+        fingerprint_content,
+        encoding="utf-8"
+    )
+
     df, results = clean_data()
 
     with open("outputs/part_a_results.txt", "w") as f:
